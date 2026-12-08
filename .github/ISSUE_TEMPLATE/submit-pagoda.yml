@@ -1,0 +1,52 @@
+name: Submit a Pagoda
+description: Submit an LLM-generated 3D voxel pagoda (HTML or JSON) to be added to Peligoda.
+title: "[Pagoda] "
+labels: ["pagoda-submission"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Submit any LLM-generated 3D voxel pagoda — from broken small-model outputs to multi-island frontier gens!
+        Raw HTML is never served live: we extract pure numeric voxel coordinates offline in a network-blocked sandbox.
+
+  - type: input
+    id: model_name
+    attributes:
+      label: Model Name
+      description: Exact model name (and quant/provider if relevant) to display on the island sign.
+      placeholder: "e.g. Qwen3-30B-A3B Q4_K_M, Claude Opus, GPT-5, Llama-4..."
+    validations:
+      required: true
+
+  - type: input
+    id: island_name
+    attributes:
+      label: Optional Island / Pagoda Nickname
+      placeholder: "Leave blank to use the model name"
+    validations:
+      required: false
+
+  - type: textarea
+    id: code
+    attributes:
+      label: Pagoda HTML or JSON
+      description: Paste your Three.js HTML or Peligoda JSON inside a fenced code block, or drag-and-drop a .html / .json file here.
+      placeholder: "Paste HTML/JSON or attach file..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: notes
+    attributes:
+      label: Prompt / Notes / Screenshot (Optional)
+      description: Share the prompt used, generation notes, or drag in a screenshot.
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: rights
+    attributes:
+      label: Submission Permission
+      options:
+        - label: I generated or have rights to submit this pagoda, and grant Cold-Serve Labs non-exclusive permission to extract its voxel geometry and include it in Peligoda (I keep ownership of my pagoda).
+          required: true
